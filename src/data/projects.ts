@@ -2,9 +2,9 @@
    Projects data — projects.ts
    Typed content model for the Work mosaic (Phase 3).
 
-   NOTE (D2): No real project screenshots yet. Each item uses a
-   clearly-marked gradient placeholder + label. Swap `image` in
-   later (Astro assets) before the Phase 9 polish pass.
+   Featured project + ovals + three mosaic tiles are real
+   TrendBerry screens (demo data). The remaining mosaic tiles are
+   still placeholder pieces with stock photos.
    ========================================================= */
 
 export interface MosaicItem {
@@ -29,49 +29,64 @@ export interface MosaicItem {
 export interface FeaturedProject extends MosaicItem {
   /** One-line outcome / positioning shown near the centerpiece */
   blurb: string;
+  /** Short stack / feature chips shown under the blurb */
+  details?: string[];
+  /** Live site (opens in a new tab) */
+  url?: string;
 }
 
 /* ---- Featured centerpiece (wide stadium frame) ---- */
 export const featuredProject: FeaturedProject = {
-  id: "atlas",
-  title: "Atlas — Analytics Platform",
-  tag: "SaaS · Next.js · PostgreSQL",
+  id: "trendberry",
+  title: "TrendBerry — AI Social Media Assistant",
+  tag: "AI SaaS · Next.js · Node · PostgreSQL",
   blurb:
-    "A real-time analytics platform serving dashboards to thousands of teams — from data pipeline to pixel.",
+    "An AI marketing assistant for small businesses in any country: it researches the niche, plans the week, writes and checks every post, asks for a one-tap approval on Telegram, then publishes to Facebook, Instagram and LinkedIn and learns from the results. Designed and built end to end — web app, API, workers, browser extension, billing and infra.",
+  details: [
+    "Next.js",
+    "Node API",
+    "BullMQ + Redis",
+    "PostgreSQL (RLS)",
+    "Claude AI",
+    "MV3 extension",
+    "Paddle billing",
+    "Docker + Caddy",
+  ],
+  url: "https://trendberry.tech",
   gradient:
     "linear-gradient(135deg, #0b3b2e 0%, #0e9f6e 45%, #34d399 100%)",
-  image: "/images/work-atlas.jpg",
-  alt: "Analytics dashboard with charts and metrics on a laptop screen",
+  image: "/images/trendberry-dashboard.webp",
+  alt: "TrendBerry home dashboard: posts waiting for approval with quality scores, a live publishing tracker and the week's plan",
   aspect: "16/10",
 };
 
-/* ---- Ovals floating around the centerpiece ---- */
+/* ---- Ovals floating around the centerpiece (TrendBerry screens) ---- */
 export const featuredOvals: MosaicItem[] = [
   {
-    id: "orbit",
-    title: "Orbit",
-    tag: "Design system",
+    id: "trendberry-analytics",
+    title: "Analytics",
+    tag: "Learns from results",
     gradient: "linear-gradient(150deg, #1e293b 0%, #334155 100%)",
-    image: "/images/work-orbit.jpg",
-    alt: "Design system UI components on screen",
+    image: "/images/trendberry-analytics.webp",
+    alt: "TrendBerry analytics: reach and engagement cards with a reach-over-time chart",
     aspect: "1/1",
   },
   {
-    id: "ledger",
-    title: "Ledger",
-    tag: "Fintech · API",
+    id: "trendberry-approvals",
+    title: "Quality check",
+    tag: "Price · words · photo fit",
     gradient: "linear-gradient(150deg, #064e3b 0%, #059669 100%)",
-    image: "/images/work-ledger.jpg",
-    alt: "Financial charts and data visualization",
+    image: "/images/trendberry-approvals.webp",
+    alt: "TrendBerry approvals: a quality score of 92 and the automatic quality checklist",
     aspect: "1/1",
   },
   {
-    id: "pulse",
-    title: "Pulse",
-    tag: "Realtime · WebSocket",
+    id: "trendberry-telegram",
+    title: "Telegram",
+    tag: "One-tap approval",
     gradient: "linear-gradient(150deg, #0c1f3a 0%, #1d4ed8 100%)",
-    image: "/images/work-pulse.jpg",
-    alt: "Source code on a screen",
+    image: "/images/trendberry-telegram.webp",
+    alt: "TrendBerry Telegram bot with Approve, Edit and Reject buttons on a post",
     aspect: "1/1",
   },
 ];
@@ -79,12 +94,12 @@ export const featuredOvals: MosaicItem[] = [
 /* ---- Floating mosaic grid (scattered stadium frames) ---- */
 export const mosaicItems: MosaicItem[] = [
   {
-    id: "nimbus",
-    title: "Nimbus",
-    tag: "Cloud IDE · TypeScript",
+    id: "trendberry-home",
+    title: "TrendBerry",
+    tag: "Marketing site · 14-day trial",
     gradient: "linear-gradient(135deg, #0f766e 0%, #14b8a6 100%)",
-    image: "/images/work-nimbus.jpg",
-    alt: "Code on a laptop screen",
+    image: "/images/trendberry-home.webp",
+    alt: "TrendBerry landing page: Your AI marketing team. You just approve.",
   },
   {
     id: "forge",
@@ -119,12 +134,12 @@ export const mosaicItems: MosaicItem[] = [
     alt: "Mobile app interface mockup",
   },
   {
-    id: "relay",
-    title: "Relay",
-    tag: "Chat · Node.js",
+    id: "trendberry-research",
+    title: "TrendBerry · Research",
+    tag: "What works in your niche",
     gradient: "linear-gradient(135deg, #172554 0%, #2563eb 100%)",
-    image: "/images/work-relay.jpg",
-    alt: "App design layout on screen",
+    image: "/images/trendberry-research.webp",
+    alt: "TrendBerry research page with the week's top opportunity and verified findings",
   },
   {
     id: "vault",
@@ -159,12 +174,12 @@ export const mosaicItems: MosaicItem[] = [
     alt: "Minimal desk workspace",
   },
   {
-    id: "grove",
-    title: "Grove",
-    tag: "Mobile · Expo",
+    id: "trendberry-calendar",
+    title: "TrendBerry · Calendar",
+    tag: "A week of posts, planned",
     gradient: "linear-gradient(135deg, #14532d 0%, #22c55e 100%)",
-    image: "/images/work-grove.jpg",
-    alt: "Mobile app screens design",
+    image: "/images/trendberry-calendar.webp",
+    alt: "TrendBerry content calendar with a week of scheduled posts",
   },
   {
     id: "atlas-mini",

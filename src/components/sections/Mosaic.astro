@@ -162,6 +162,38 @@ const columnOffset = ["3.5rem", "0rem", "5rem", "1.5rem"];
         </figcaption>
       </figure>
     </div>
+
+    <!-- Featured project details: blurb, stack chips, live link -->
+    <div class="featured-info mx-auto max-w-3xl text-center">
+      <p
+        class="text-[clamp(0.95rem,1.4vw,1.15rem)] leading-relaxed"
+        style="color: var(--t-muted)"
+      >
+        {featuredProject.blurb}
+      </p>
+      {
+        featuredProject.details && (
+          <ul class="featured-chips mt-5" aria-label="Built with">
+            {featuredProject.details.map((d) => (
+              <li class="featured-chip">{d}</li>
+            ))}
+          </ul>
+        )
+      }
+      {
+        featuredProject.url && (
+          <a
+            class="featured-link mt-6"
+            href={featuredProject.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit {featuredProject.url.replace(/^https?:\/\//, "")}
+            <span aria-hidden="true">↗</span>
+          </a>
+        )
+      }
+    </div>
   </div>
 
   <!-- ── Floating mosaic grid ── -->
@@ -261,12 +293,29 @@ const columnOffset = ["3.5rem", "0rem", "5rem", "1.5rem"];
     gap: 0.15rem;
     padding: clamp(0.85rem, 2vw, 1.4rem);
     width: 100%;
+    /* Strong enough to keep white labels readable on light UI screenshots */
     background: linear-gradient(
       to top,
-      rgba(0, 0, 0, 0.55) 0%,
-      rgba(0, 0, 0, 0.15) 55%,
+      rgba(3, 12, 9, 0.82) 0%,
+      rgba(3, 12, 9, 0.5) 50%,
       transparent 100%
     );
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Round frames: centre the label and lift it off the curved edge */
+  .frame--oval .frame-label {
+    align-items: center;
+    text-align: center;
+    padding: 2.25rem 1rem 18%;
+  }
+
+  .frame--oval .frame-label-title {
+    font-size: clamp(0.8rem, 1.2vw, 1rem);
+  }
+
+  .frame--oval .frame-label-tag {
+    font-size: clamp(0.62rem, 0.9vw, 0.74rem);
   }
 
   .frame-label-title {
@@ -284,8 +333,12 @@ const columnOffset = ["3.5rem", "0rem", "5rem", "1.5rem"];
     letter-spacing: 0.01em;
   }
 
+  /* Right-aligned so the bottom-left oval never covers it */
   .frame-label--lg {
-    padding: clamp(1.25rem, 3vw, 2.5rem);
+    align-items: flex-end;
+    text-align: right;
+    padding: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 4vw, 3.25rem)
+      clamp(1.25rem, 3vw, 2.5rem);
   }
 
   .frame-label--lg .frame-label-title {
@@ -295,6 +348,56 @@ const columnOffset = ["3.5rem", "0rem", "5rem", "1.5rem"];
   .frame-label--lg .frame-label-tag {
     font-size: clamp(0.78rem, 1.3vw, 1rem);
     color: rgba(255, 255, 255, 0.82);
+  }
+
+  /* ---- Featured project details ---- */
+  .featured-info {
+    margin-top: clamp(0.5rem, 2vw, 1.5rem);
+    position: relative;
+    z-index: 30;
+  }
+
+  .featured-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  .featured-chip {
+    font-size: 0.78rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: var(--t-radius-pill);
+    border: 1px solid var(--t-border);
+    background: var(--t-surface);
+    color: var(--t-text);
+  }
+
+  .featured-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.7rem 1.3rem;
+    border-radius: var(--t-radius-pill);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #fff;
+    background: var(--t-accent);
+    box-shadow: 0 8px 24px var(--t-accent-glow);
+    transition:
+      transform var(--t-duration-fast) var(--t-ease-out),
+      box-shadow var(--t-duration-fast) var(--t-ease-out);
+  }
+
+  .featured-link:hover {
+    transform: translateY(-2px);
+  }
+
+  .featured-link:focus-visible {
+    outline: 2px solid var(--t-accent);
+    outline-offset: 3px;
   }
 
   /* ---- Centerpiece floating ovals (absolute around the stadium) ---- */
@@ -323,6 +426,14 @@ const columnOffset = ["3.5rem", "0rem", "5rem", "1.5rem"];
   .oval-bl {
     bottom: 0.5rem;
     left: 8%;
+  }
+
+  /* Phones: lift the right oval to the top corner so it clears the label */
+  @media (max-width: 640px) {
+    .oval-r {
+      top: 0;
+      right: -0.5rem;
+    }
   }
 
   /* Hide the tightest overlaps on very small screens to keep it clean */
@@ -420,6 +531,18 @@ const columnOffset = ["3.5rem", "0rem", "5rem", "1.5rem"];
           scrollTrigger: { trigger: centerpiece, start: "top 70%" },
         });
       }
+    }
+
+    const info = section.querySelector(".featured-info");
+    if (info && !prefersReducedMotion) {
+      gsap.from(info.children, {
+        opacity: 0,
+        y: 20,
+        duration: 0.7,
+        ease: "power3.out",
+        stagger: 0.08,
+        scrollTrigger: { trigger: info, start: "top 88%" },
+      });
     }
 
     if (prefersReducedMotion) return;

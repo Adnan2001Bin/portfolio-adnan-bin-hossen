@@ -24,7 +24,7 @@ When checking the live site, verify design, animations, **scrolling behavior**, 
 |-------|-------|
 | **Current phase** | 4 — Stats + sticky features |
 | **Status** | ✅ Completed — awaiting user approval to start Phase 5 |
-| **Last updated** | 2026-09-19 |
+| **Last updated** | 2026-12-30 |
 | **Waiting on** | User approval to begin Phase 5 (Process systems) |
 
 ---
@@ -243,6 +243,7 @@ All 20 images verified loaded in-browser (naturalWidth OK) and visually confirme
 | 2026-09-19 | 3 | Started + completed Phase 3 Mosaic + centerpiece: Playwriter pass on Numa mosaic (geometry + parallax choreography). Created typed `projects.ts` + `Mosaic.astro` (featured wide-stadium centerpiece + floating ovals + 4-column parallax mosaic grid, reduced-motion aware). Wired into index. Build clean; verified centerpiece + grid in browser. Numa lifestyle photos not copied (placeholders per rules). |
 | 2026-09-19 | 4 | Started + completed Phase 4 Stats + sticky features: Playwriter pass on Numa stats + sticky feature panel (pin/scrub choreography). Created `content.ts` + `Stats.astro` (3 emerald gradient proof cards) + `Features.astro` (desktop pinned split with scrub-driven active list + media crossfade, accessible tab buttons, mobile stacked fallback, reduced-motion safe). Wired into index. Build clean; verified all 3 feature states + stats in browser (dark) and light mode via DOM. |
 | 2026-09-19 | — | User request: added real high-quality images from the internet (Unsplash) to all image sections. Collected curated dev/tech/UI photo URLs via Playwriter, downloaded 20 images to `public/images/`, added `image`+`alt` to `projects.ts` & `content.ts`, wired `<img>` (object-cover, lazy, alt) into Hero (bg + scrim), Mosaic (centerpiece/ovals/tiles), Features (desktop + mobile media). Removed placeholder badge + disclosure. Build clean; verified all 20 images render in browser. |
+| 2026-12-30 | — | User request (content only, no new phase): TrendBerry is now the featured project. `projects.ts` centerpiece = TrendBerry (title, tag, blurb, stack chips, live link https://trendberry.tech); ovals = TrendBerry Analytics / Quality check / Telegram; 3 mosaic tiles (nimbus, relay, grove) swapped for TrendBerry home / research / calendar. 7 demo-data screenshots cropped + converted to WebP in `public/images/trendberry-*.webp`. `Mosaic.astro` now renders the blurb, chips and a new-tab link under the centerpiece; labels got a stronger scrim for light UI shots, the big label is right-aligned (clears the bottom-left oval), oval labels are centred, and the right oval moves to the top corner on phones. Build clean; checked in headless Chromium at 1440×900 and 390×844. |
 
 ---
 
